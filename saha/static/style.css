@@ -1,0 +1,22 @@
+body    { font-family: "Segoe UI", Arial, sans-serif; background: #f3f6f2;
+          color: #1d2a1f; margin: 0; padding: 24px 40px; }
+header  { display: flex; justify-content: space-between; align-items: center; }
+h1      { color: #2f7a3a; margin: 0; }
+.grid   { width: 100%; border-collapse: collapse; margin-top: 20px; background: white;
+          table-layout: fixed; }
+.grid th:first-child { width: 90px; }
+.grid th, .grid td { border: 1px solid #d5ded3; padding: 8px 4px; text-align: center;
+          font-size: 13px; }
+.grid th.peak { background: #fbe3c8; }
+.name   { font-weight: bold; text-align: left; padding-left: 10px; }
+.free   { background: #ffffff; }
+.booked { background: #2f7a3a; color: white; white-space: nowrap; overflow: hidden;
+          text-overflow: ellipsis; font-size: 12px; }
+.booked form   { display: inline; }
+.booked button { background: none; border: 0; color: white; cursor: pointer; }
+.ok     { background: #e3f3e5; padding: 10px 14px; border-radius: 6px; }
+.error  { background: #fdecec; color: #a61b1b; padding: 10px 14px; border-radius: 6px; }
+.legend { color: #5c6b5e; font-size: 14px; }
+form.book { display: flex; gap: 10px; margin-top: 16px; }
+input, select, button { padding: 8px 10px; border: 1px solid #c3cfc1; border-radius: 6px; }
+form.book button, .day button { background: #2f7a3a; color: white; border: 0; }

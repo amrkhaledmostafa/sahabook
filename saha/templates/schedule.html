@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>SahaBook</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <h1>SahaBook</h1>
+    <form method="get" class="day">
+      <input type="date" name="day" value="{{ day.isoformat() }}">
+      <button>Show day</button>
+    </form>
+  </header>
+
+  {% if message %}<p class="ok">{{ message }}</p>{% endif %}
+  {% if error %}<p class="error">{{ error }}</p>{% endif %}
+
+  <table class="grid">
+    <tr>
+      <th>Pitch</th>
+      {% for hour in hours %}
+        <th class="{{ 'peak' if weekend or hour >= peak_from }}">{{ '%02d' % hour }}</th>
+      {% endfor %}
+    </tr>
+    {% for pitch, hours in grid.items() %}
+    <tr>
+      <td class="name">{{ pitch }}</td>
+      {% for hour, booking in hours.items() %}
+        {% if booking %}
+        <td class="booked">
+          {{ booking.customer }}
+          <form method="post" action="{{ url_for('cancel', booking_id=booking.id) }}">
+            <input type="hidden" name="day" value="{{ day.isoformat() }}">
+            <button title="Cancel booking #{{ booking.id }}">×</button>
+          </form>
+        </td>
+        {% else %}
+        <td class="free"></td>
+        {% endif %}
+      {% endfor %}
+    </tr>
+    {% endfor %}
+  </table>
+  <p class="legend">Orange hours are peak (+30%). Deposit is 30%; cancel 24 h before to get it back.</p>
+
+  <form method="post" action="{{ url_for('book') }}" class="book">
+    <input type="hidden" name="day" value="{{ day.isoformat() }}">
+    <select name="pitch">
+      {% for p in pitches %}<option>{{ p.name }}</option>{% endfor %}
+    </select>
+    <input name="phone" placeholder="05321234567" required pattern="05[0-9]{9}">
+    <select name="hour">
+      {% for h in range(9, 24) %}<option>{{ '%02d:00' % h }}</option>{% endfor %}
+    </select>
+    <select name="hours"><option>1</option><option>2</option></select>
+    <button>Book</button>
+  </form>
+</body>
+</html>
