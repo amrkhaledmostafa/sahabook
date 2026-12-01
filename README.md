@@ -72,7 +72,7 @@ python -m unittest -v        # 32 tests, no internet needed
 | `saha/booking.py` | `SahaBook` class: pitches, customers, bookings, schedule, monthly report |
 | `saha/database.py` | `Database` class: SQLite schema (STRICT, CHECK, foreign keys), transactions, backups |
 | `saha/errors.py` | Error classes that the CLI and web page show as messages |
-| `saha/cli.py` | argparse command line with 10 sub-commands |
+| `saha/cli.py` | argparse command line with 9 sub-commands |
 | `saha/web.py` | Flask web interface: day schedule, booking form, cancel buttons |
 | `saha/templates/schedule.html`, `saha/static/style.css` | Web page and its style |
 | `tests/` | 32 unit tests for the rules, the database actions, the CLI and the web page |
